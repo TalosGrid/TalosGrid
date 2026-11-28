@@ -78,47 +78,7 @@ Every capability in TalosGrid is engineered to be **open, modular, and vendor-ag
 
 ## Architecture Overview
 
-```mermaid
-flowchart TB
-    subgraph Users["Engineering Teams & DevOps Workflows"]
-        DEV["Engineers & IDEs<br/>(Cursor, Copilot, Claude, ChatGPT)"]
-        REPO["DevOps & CI/CD<br/>(GitHub, GHE, Gitea/Forgejo)"]
-    end
-
-    subgraph ControlPlane["TalosGrid Enterprise Control Plane"]
-        GOV["Governance & Policy Engine<br/>(SSO/SAML, RBAC, Quotas, Audit)"]
-        GUARD["Real-Time Guardrails<br/>(PII Redaction, Prompt Defense, Compliance)"]
-        KG["Semantic Knowledge Graph & Live Graph RAG"]
-        SKILLS["Approved AI Skills Catalog"]
-        OBS["Observability & FinOps<br/>(OpenTelemetry, Telemetry, Cost Attribution)"]
-
-        subgraph Gateways["Unified Open Gateways"]
-            LLMGW["LLM Gateway<br/>(1,000+ Models, Routing, Caching)"]
-            MCPGW["MCP Gateway<br/>(Auth, Tool Permissions, Rate Limits)"]
-            AGWGW["Agent Gateway<br/>(A2A Identity, Sandboxing, Tracing)"]
-        end
-    end
-
-    subgraph Ecosystem["Execution Ecosystem"]
-        LLMS["Multi-Provider LLMs"]
-        MCPS["Internal & 3rd-Party MCP Servers"]
-        AGENTS["Autonomous A2A Coding Agents"]
-    end
-
-    DEV --> GOV
-    REPO --> GOV
-    GOV --> GUARD
-    GUARD --> Gateways
-    KG <--> Gateways
-    SKILLS --> AGWGW
-    Gateways --> OBS
-
-    LLMGW --> LLMS
-    MCPGW --> MCPS
-    AGWGW --> AGENTS
-```
-
----
+![image](./TalosGrid%20Architecture.png)
 
 ## Ecosystem & Integrations
 
